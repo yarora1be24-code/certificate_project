@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Aaru ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(-45deg, #000000, #1a001a, #330033, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.page {
+    display: none;
+    height: 100vh;
+    padding-top: 120px;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 50px;
+    color: gold;
+}
+
+p {
+    width: 60%;
+    margin: 20px auto;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    margin-top: 30px;
+    cursor: pointer;
+    background: gold;
+    color: black;
+}
+
+button:hover {
+    background: white;
+}
+
+img {
+    width: 280px;
+    border-radius: 20px;
+    border: 3px solid gold;
+    margin-top: 20px;
+}
+
+#noBtn {
+    position: absolute;
+    background: #444;
+    color: white;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Hey Aaru ❤️</h1>
+    <p>
+        I made something special for you.
+        Just promise me you’ll go till the end.
+    </p>
+    <button onclick="nextPage(2)">Start ✨</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Our Beautiful Journey ✨</h1>
+    <p>
+        Every moment with you feels magical.
+        You are my safe place, my happiness,
+        my everything.
+    </p>
+
+    <!-- CHANGE PHOTO NAME BELOW -->
+    <img src="/Users/yashitarora/Downloads/5b980bb6-6ba7-4b91-b11e-be4a3832936d.JPG" alt="Our Memory">
+
+    <br>
+    <button onclick="nextPage(3)">Continue ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>Aaru… 💍</h1>
+    <p>
+        I don’t just want you as my Valentine.
+        I want you as my forever.
+    </p>
+
+    <h2>Will You Be Mine Forever? ❤️</h2>
+    <button onclick="startFireworks()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">No</button>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+function nextPage(num) {
+    var pages = document.getElementsByClassName("page");
+    for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active");
+    }
+    document.getElementById("page" + num).classList.add("active");
+}
+
+function moveButton() {
+    var button = document.getElementById("noBtn");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+var canvas = document.getElementById("fireworks");
+var ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+var particles = [];
+
+function createFirework() {
+    for (var i = 0; i < 120; i++) {
+        particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            speed: Math.random() * 6 + 2,
+            angle: Math.random() * 2 * Math.PI,
+            radius: 3,
+            alpha: 1
+        });
+    }
+}
+
+function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.alpha -= 0.01;
+
+        ctx.fillStyle = "rgba(255,215,0," + p.alpha + ")";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.alpha <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+
+    requestAnimationFrame(animateFireworks);
+}
+
+function startFireworks() {
+    alert("She Said YES 😍 Forever Yours, Yashit ❤️");
+    createFirework();
+    animateFireworks();
+}
+</script>
+
+</body>
+</html>
